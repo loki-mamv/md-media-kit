@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrive.md Network — Media Kit 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-light: #121f36;
+    --navy-mid: #1a2d4a;
+    --accent: #3b82f6;
+    --accent-light: #60a5fa;
+    --accent-glow: rgba(59, 130, 246, 0.15);
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --amber: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--gray-700);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 80px 0 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border: 1px solid rgba(96,165,250,0.3);
+    border-radius: 4px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent-light); }
+  .hero p {
+    font-size: 18px;
+    color: var(--gray-400);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    color: var(--gray-400);
+    margin-top: 6px;
+  }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  section + section { border-top: 1px solid var(--gray-200); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .section-intro {
+    font-size: 17px;
+    color: var(--gray-500);
+    max-width: 640px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .about-card {
+    padding: 28px;
+    background: var(--gray-50);
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+  }
+  .about-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .about-card p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.65;
+  }
+
+  /* Why .md */
+  .why-md {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 48px;
+    margin-top: 40px;
+  }
+  .why-md h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .why-md p {
+    color: var(--gray-400);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 720px;
+  }
+  .why-md-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .why-md-point {
+    padding: 20px;
+    background: var(--navy-light);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .why-md-point strong {
+    display: block;
+    font-size: 14px;
+    color: var(--accent-light);
+    margin-bottom: 6px;
+  }
+  .why-md-point span {
+    font-size: 13px;
+    color: var(--gray-400);
+    line-height: 1.6;
+  }
+
+  /* Domain Grid */
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .domain-tile {
+    padding: 18px 16px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .domain-tile:hover {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .domain-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .domain-category {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+  .domain-tile.hub {
+    background: var(--navy);
+    border-color: var(--navy);
+    grid-column: span 2;
+  }
+  .domain-tile.hub .domain-name { color: var(--white); font-size: 18px; }
+  .domain-tile.hub .domain-category { color: var(--gray-400); }
+  .domain-tile.sub-hub {
+    background: var(--navy-mid);
+    border-color: var(--navy-mid);
+  }
+  .domain-tile.sub-hub .domain-name { color: var(--white); }
+  .domain-tile.sub-hub .domain-category { color: var(--gray-400); }
+
+  /* Categories */
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .category-tag {
+    padding: 8px 18px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+  }
+
+  /* Audience */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .audience-card {
+    padding: 28px;
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+  }
+  .audience-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .audience-card p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.65;
+  }
+
+  /* Traffic */
+  .traffic-highlight {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border-radius: 12px;
+    padding: 48px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+  .traffic-number {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent-light);
+  }
+  .traffic-detail h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .traffic-detail p {
+    font-size: 14px;
+    color: var(--gray-400);
+    line-height: 1.65;
+  }
+  .traffic-note {
+    margin-top: 6px;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green);
+    padding: 4px 10px;
+    background: rgba(16,185,129,0.1);
+    border-radius: 4px;
+  }
+  .growth-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .growth-point {
+    padding: 24px;
+    background: var(--gray-50);
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+  }
+  .growth-point h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .growth-point p {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* Features */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .feature {
+    display: flex;
+    gap: 16px;
+    padding: 24px;
+    background: var(--gray-50);
+    border-radius: 10px;
+    border: 1px solid var(--gray-200);
+  }
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-glow);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .feature h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .feature p {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .pricing-card {
+    padding: 32px 28px;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    position: relative;
+  }
+  .pricing-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .pricing-card.featured::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--accent);
+    padding: 3px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .pricing-type {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .pricing-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .pricing-range {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .pricing-unit {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+  }
+  .pricing-features {
+    list-style: none;
+    padding: 0;
+  }
+  .pricing-features li {
+    font-size: 13px;
+    color: var(--gray-600);
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .pricing-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+
+  /* Contact */
+  .contact-section {
+    background: var(--navy);
+    padding: 80px 0;
+  }
+  .contact-inner {
+    text-align: center;
+    color: var(--white);
+  }
+  .contact-inner h2 {
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .contact-inner p {
+    color: var(--gray-400);
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+  .contact-email {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent-light);
+    text-decoration: none;
+    padding: 16px 40px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .contact-email:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+  .contact-company {
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* Footer */
+  footer {
+    padding: 32px 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+  }
+
+  /* Print styles */
+  @media print {
+    body { font-size: 11px; }
+    .hero { padding: 48px 0 40px; }
+    .hero h1 { font-size: 36px; }
+    section { padding: 40px 0; }
+    .container { max-width: 100%; padding: 0 24px; }
+    .domain-tile:hover { border-color: var(--gray-200); background: var(--gray-50); }
+    .contact-email { border-width: 1px; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 24px; }
+    .hero h1 { font-size: 32px; }
+    .hero-stats { flex-direction: column; gap: 24px; }
+    .about-grid, .audience-grid, .pricing-grid, .features-grid, .why-md-points { grid-template-columns: 1fr; }
+    .domain-grid { grid-template-columns: repeat(2, 1fr); }
+    .domain-tile.hub { grid-column: span 2; }
+    .traffic-highlight { flex-direction: column; text-align: center; }
+    .growth-points { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-label">Media Kit 2026</div>
+    <h1>Thrive<span>.md</span> Network</h1>
+    <p>A network of 20+ evidence-based health websites built on .md domains, reaching adults who are actively researching conditions, treatments, and next steps.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">20+</div>
+        <div class="hero-stat-label">Health Domains</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">5</div>
+        <div class="hero-stat-label">Content Categories</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">100%</div>
+        <div class="hero-stat-label">Organic Traffic</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- About -->
+<section>
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2>What We Do</h2>
+    <p class="section-intro">The Thrive.md Network publishes medically cited, editorially reviewed health content across a portfolio of condition-specific .md domains. Each site targets a single health topic with depth, accuracy, and clear next steps for readers.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Evidence-Based Content</h3>
+        <p>Every article cites peer-reviewed studies, clinical guidelines, and recognized medical sources. No clickbait, no unsubstantiated claims.</p>
+      </div>
+      <div class="about-card">
+        <h3>AI-Powered Q&amp;A</h3>
+        <p>Each site features an intelligent Q&amp;A widget that answers visitor questions in real time, backed by medical citations and appropriate disclaimers.</p>
+      </div>
+      <div class="about-card">
+        <h3>SEO-First Architecture</h3>
+        <p>Structured data markup, optimized meta tags, fast load times, and clean semantic HTML. Built to rank for high-intent health queries.</p>
+      </div>
+      <div class="about-card">
+        <h3>Full Analytics</h3>
+        <p>GA4 tracking across every site. Scroll depth, engagement events, and conversion tracking give partners clear performance visibility.</p>
+      </div>
+    </div>
+
+    <!-- Why .md -->
+    <div class="why-md">
+      <h3>Why .md?</h3>
+      <p>The .md top-level domain is the country code for Moldova, but it carries a distinct advantage in the health space. To readers and search engines alike, .md evokes a medical association that gives these domains natural authority on health topics.</p>
+      <div class="why-md-points">
+        <div class="why-md-point">
+          <strong>Instant Recognition</strong>
+          <span>anxiety.md, depression.md, thyroid.md — the domain itself communicates the topic at a glance.</span>
+        </div>
+        <div class="why-md-point">
+          <strong>Trust Signal</strong>
+          <span>The .md extension carries a perceived medical credibility that generic TLDs cannot replicate.</span>
+        </div>
+        <div class="why-md-point">
+          <strong>Memorability</strong>
+          <span>Short, clean, and unmistakable. No hyphens, no subfolders. Just the condition and .md.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Network Overview -->
+<section>
+  <div class="container">
+    <div class="section-label">Network Overview</div>
+    <h2>Our Sites</h2>
+    <p class="section-intro">Each domain is a standalone site dedicated to a single health topic, connected through the Thrive.md hub. This structure lets partners choose specific conditions to align with, or reach the full network.</p>
+
+    <div class="domain-grid">
+      <div class="domain-tile hub">
+        <div class="domain-name">thrive.md</div>
+        <div class="domain-category">Network Hub</div>
+      </div>
+      <div class="domain-tile sub-hub">
+        <div class="domain-name">mental.md</div>
+        <div class="domain-category">Mental Health Hub</div>
+      </div>
+      <div class="domain-tile sub-hub">
+        <div class="domain-name">glp1.md</div>
+        <div class="domain-category">GLP-1 / Weight Hub</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">anxiety.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">depression.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">ocd.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">bipolar.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">ptsd.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">insomnia.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">ozempic.md</div>
+        <div class="domain-category">Weight Management</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">mounjaro.md</div>
+        <div class="domain-category">Weight Management</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">thyroid.md</div>
+        <div class="domain-category">Chronic Conditions</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">supplements.md</div>
+        <div class="domain-category">Wellness</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">colonoscopy.md</div>
+        <div class="domain-category">Preventive Screenings</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">mammogram.md</div>
+        <div class="domain-category">Preventive Screenings</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">psa.md</div>
+        <div class="domain-category">Preventive Screenings</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">adhd.md</div>
+        <div class="domain-category">Mental Health</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">migraine.md</div>
+        <div class="domain-category">Chronic Conditions</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">eczema.md</div>
+        <div class="domain-category">Chronic Conditions</div>
+      </div>
+      <div class="domain-tile">
+        <div class="domain-name">ibs.md</div>
+        <div class="domain-category">Chronic Conditions</div>
+      </div>
+    </div>
+
+    <div class="categories">
+      <span class="category-tag">Mental Health</span>
+      <span class="category-tag">Chronic Conditions</span>
+      <span class="category-tag">Weight Management</span>
+      <span class="category-tag">Preventive Screenings</span>
+      <span class="category-tag">Wellness</span>
+    </div>
+  </div>
+</section>
+
+<!-- Audience -->
+<section>
+  <div class="container">
+    <div class="section-label">Audience</div>
+    <h2>Who Visits Our Sites</h2>
+    <p class="section-intro">Our visitors are adults in an active research phase. They are searching for specific conditions, comparing treatment options, and looking for credible guidance on next steps.</p>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <h3>High Intent</h3>
+        <p>Visitors arrive through organic search with specific health queries. They are not browsing casually — they are looking for answers and solutions.</p>
+      </div>
+      <div class="audience-card">
+        <h3>Treatment-Ready</h3>
+        <p>The majority of our traffic comes from people evaluating treatments, therapies, medications, and professional services for their condition.</p>
+      </div>
+      <div class="audience-card">
+        <h3>Condition-Specific</h3>
+        <p>Each site attracts a tightly defined audience. A visitor to anxiety.md is researching anxiety, not general wellness. This gives partners precise targeting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Traffic & Growth -->
+<section>
+  <div class="container">
+    <div class="section-label">Traffic &amp; Growth</div>
+    <h2>Early Traction, Organic Only</h2>
+    <p class="section-intro">The network launched in early 2026 and is already generating meaningful organic traffic with zero paid promotion. Every visit is earned through search.</p>
+
+    <div class="traffic-highlight">
+      <div>
+        <div class="traffic-number">226</div>
+      </div>
+      <div class="traffic-detail">
+        <h3>Users in 28 Days on anxiety.md</h3>
+        <p>Our lead site reached 226 unique users in its first month, driven entirely by organic search. No paid ads, no social promotion, no backlink campaigns.</p>
+        <span class="traffic-note">Zero paid spend</span>
+      </div>
+    </div>
+
+    <div class="growth-points">
+      <div class="growth-point">
+        <h4>Network-Wide Organic Growth</h4>
+        <p>All 20+ sites are indexed and receiving organic traffic. The .md TLD and condition-specific domains give us a structural SEO advantage that compounds over time.</p>
+      </div>
+      <div class="growth-point">
+        <h4>Content Velocity</h4>
+        <p>New articles publish daily across the network, each targeting long-tail health queries with medical citations and structured data markup.</p>
+      </div>
+      <div class="growth-point">
+        <h4>Engagement Signals</h4>
+        <p>The AI Q&amp;A widget on each site drives session depth. Visitors engage with condition-specific questions, signaling genuine research intent.</p>
+      </div>
+      <div class="growth-point">
+        <h4>GA4 Transparency</h4>
+        <p>Full Google Analytics 4 tracking is deployed across every site. Partners receive access to real-time traffic and conversion data on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform Features -->
+<section>
+  <div class="container">
+    <div class="section-label">Platform</div>
+    <h2>What Makes This Different</h2>
+    <p class="section-intro">The Thrive.md Network is not a content farm. Every site is built with the same care, technical infrastructure, and editorial standards.</p>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">Rx</div>
+        <div>
+          <h4>Medical Citations</h4>
+          <p>All content references peer-reviewed studies, NIH resources, and established clinical guidelines. Sources are linked inline.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">AI</div>
+        <div>
+          <h4>Intelligent Q&amp;A Widget</h4>
+          <p>Powered by advanced language models with enforced medical disclaimers. Answers cite sources and recommend professional consultation.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">S</div>
+        <div>
+          <h4>Schema Markup</h4>
+          <p>MedicalWebPage and FAQPage structured data on every page. Rich results in search drive higher click-through rates.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">G</div>
+        <div>
+          <h4>GA4 + Conversion Tracking</h4>
+          <p>Scroll depth, CTA clicks, Q&amp;A engagement, and outbound link tracking. Partners see exactly how their placements perform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partnership Options -->
+<section>
+  <div class="container">
+    <div class="section-label">Partnership Options</div>
+    <h2>Work With Us</h2>
+    <p class="section-intro">We offer flexible partnership structures designed for health, wellness, and telehealth brands. All placements are contextual and editorially integrated — no generic banner ads.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-type">Performance</div>
+        <h3>Contextual CPC</h3>
+        <div class="pricing-range">$2 - $5</div>
+        <div class="pricing-unit">per click</div>
+        <ul class="pricing-features">
+          <li>Editorially placed links within relevant content</li>
+          <li>Condition-matched site targeting</li>
+          <li>GA4 click tracking with partner dashboard access</li>
+          <li>Pay only for engaged traffic</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-type">Predictable</div>
+        <h3>Flat Rate</h3>
+        <div class="pricing-range">$500 - $3K</div>
+        <div class="pricing-unit">per month</div>
+        <ul class="pricing-features">
+          <li>Dedicated placement on selected sites</li>
+          <li>Prominent positioning in content and sidebar</li>
+          <li>Monthly traffic and engagement reports</li>
+          <li>Exclusive category lock-out available</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-type">Balanced</div>
+        <h3>Hybrid</h3>
+        <div class="pricing-range">$250/mo</div>
+        <div class="pricing-unit">+ $25 per qualified lead</div>
+        <ul class="pricing-features">
+          <li>Low base fee with performance upside</li>
+          <li>Lead qualification criteria defined together</li>
+          <li>Best for brands with strong landing page conversion</li>
+          <li>Scales with network growth</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label" style="color: var(--accent-light);">Get in Touch</div>
+      <h2>Ready to Partner?</h2>
+      <p>We would love to explore how the Thrive.md Network can drive qualified, high-intent traffic to your brand. Reach out to start the conversation.</p>
+      <a href="mailto:mike@mamv.co" class="contact-email">mike@mamv.co</a>
+      <div class="contact-company">MAMV Ventures LLC</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Thrive.md Network &middot; MAMV Ventures LLC &middot; 2026
+  </div>
+</footer>
+
+</body>
+</html>
